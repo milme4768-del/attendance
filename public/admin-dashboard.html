@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin · Attendance Tracker</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><div class="dot"></div>SHIFTLOG ADMIN</div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="who" id="who-label"></span>
+      <button class="btn-link" id="logout-btn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="stat-grid" id="stat-grid">
+      <div class="stat-box"><div class="num" id="stat-total">–</div><div class="lbl">Total staff</div></div>
+      <div class="stat-box"><div class="num" id="stat-onshift">–</div><div class="lbl">On shift now</div></div>
+      <div class="stat-box"><div class="num" id="stat-completed">–</div><div class="lbl">Completed today</div></div>
+      <div class="stat-box"><div class="num" id="stat-noshow">–</div><div class="lbl">Not checked in today</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="logs">Live Logs</div>
+      <div class="tab" data-tab="users">Staff Accounts</div>
+      <div class="tab" data-tab="reports">Monthly Reports</div>
+    </div>
+
+    <!-- LOGS TAB -->
+    <div id="tab-logs">
+      <div class="card">
+        <div class="toolbar">
+          <div class="field">
+            <label for="filter-date">Date</label>
+            <input type="date" id="filter-date" />
+          </div>
+          <div class="field">
+            <label for="filter-user">Staff</label>
+            <select id="filter-user"><option value="">All staff</option></select>
+          </div>
+          <button class="btn-secondary" id="refresh-logs-btn">Refresh</button>
+          <button class="btn-secondary" id="clear-filter-btn">Clear filters</button>
+          <span class="who" id="auto-refresh-note" style="margin-left:auto;">Auto-refreshing every 10s</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff</th><th>Date</th><th>Check-in</th><th>In photo</th>
+                <th>Check-in location</th><th>Check-out</th><th>Out photo</th>
+                <th>Check-out location</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="logs-body"><tr><td colspan="9" class="empty-state">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div id="tab-users" class="hidden">
+      <div class="card">
+        <h2>Add staff account</h2>
+        <form id="create-user-form">
+          <div class="toolbar" style="align-items:flex-end;">
+            <div class="field" style="flex:1; min-width:160px;"><label>Full name</label><input id="nu-name" required /></div>
+            <div class="field" style="flex:1; min-width:160px;"><label>Email</label><input id="nu-email" type="email" required /></div>
+            <div class="field" style="flex:1; min-width:140px;"><label>Temp password</label><input id="nu-password" required /></div>
+            <div class="field" style="flex:1; min-width:120px;"><label>Employee ID</label><input id="nu-empid" /></div>
+            <div class="field" style="flex:1; min-width:120px;"><label>Department</label><input id="nu-dept" /></div>
+            <button type="submit" class="btn-primary" style="margin-top:0; width:auto; padding:11px 20px;">Create account</button>
+          </div>
+        </form>
+        <div id="create-user-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>All staff</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Employee ID</th><th>Department</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="users-body"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div id="tab-reports" class="hidden">
+      <div class="card" style="max-width:440px;">
+        <h2>Download monthly report</h2>
+        <p style="color:var(--text-muted); font-size:13px;">Exports a CSV with every check-in/check-out, timestamp, and GPS coordinates for the selected month. Opens directly in Excel or Google Sheets.</p>
+        <div class="toolbar">
+          <div class="field"><label>Month</label>
+            <select id="report-month"></select>
+          </div>
+          <div class="field"><label>Year</label>
+            <input type="number" id="report-year" style="width:100px;" />
+          </div>
+        </div>
+        <button class="btn-primary" id="download-report-btn">Download CSV</button>
+        <div id="report-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
